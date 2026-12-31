@@ -8,7 +8,38 @@
       content="default-src 'none'; script-src 'sha256-SA166+g2sLliDod+F1XkdDjhccldn2gg38IDN1Di8/w='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"
     />
     <meta name="referrer" content="no-referrer" />
-    <title>Keyshift · Authenticator Exporter</title>
+    <title>Google Authenticator Exporter for QR Codes and JSON | Keyshift</title>
+    <meta name="description" content="Convert Google Authenticator v1 and v2 migration QR codes or URLs into individual QR codes, a ZIP or JSON. Process accounts locally or download the offline tool.">
+    <link rel="canonical" href="https://hitandthrow.github.io/keyshift/">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Keyshift">
+    <meta property="og:title" content="Google Authenticator Exporter for QR Codes and JSON | Keyshift">
+    <meta property="og:description" content="Convert Google Authenticator v1 and v2 migration QR codes or URLs into individual QR codes, a ZIP or JSON. Process accounts locally or download the offline tool.">
+    <meta property="og:url" content="https://hitandthrow.github.io/keyshift/">
+    <meta property="og:image" content="https://hitandthrow.github.io/keyshift/keyshift-preview.png">
+    <meta property="og:image:alt" content="Keyshift Google Authenticator Exporter for v1 and v2 QR codes">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Google Authenticator Exporter for QR Codes and JSON | Keyshift">
+    <meta name="twitter:description" content="Convert Google Authenticator v1 and v2 migration QR codes or URLs into individual QR codes, a ZIP or JSON. Process accounts locally or download the offline tool.">
+    <meta name="twitter:image" content="https://hitandthrow.github.io/keyshift/keyshift-preview.png">
+    <meta name="twitter:image:alt" content="Keyshift Google Authenticator Exporter for v1 and v2 QR codes">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Keyshift","alternateName":"Keyshift Google Authenticator Exporter","url":"https://hitandthrow.github.io/keyshift/","description":"Convert Google Authenticator v1 and v2 migration QR codes or URLs into individual QR codes, a ZIP or JSON. Process accounts locally or download the offline tool.","image":"https://hitandthrow.github.io/keyshift/keyshift-preview.png","operatingSystem":"Any","applicationCategory":"UtilitiesApplication","browserRequirements":"JavaScript enabled","isAccessibleForFree":true,"softwareVersion":"1.0.0","inLanguage":"en","downloadUrl":"https://github.com/hitandthrow/keyshift/raw/refs/tags/v1.0.0/dist/Keyshift.html","license":"https://github.com/hitandthrow/keyshift/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Google Authenticator v1 and v2 migration","TOTP and HOTP","Individual QR codes","JSON and ZIP export"]}</script>
+    <style>
+      .resources { margin: 22px auto 0; max-width: 620px; color: var(--muted); }
+      .resources details { border-bottom: 1px solid var(--line); }
+      .resources summary { width: 100%; justify-content: space-between; padding: 14px 2px; color: var(--text); font-weight: 560; }
+      .resources summary::after { content: "+"; font-size: 20px; line-height: 1; font-weight: 400; }
+      .resources details[open] summary::after { content: "−"; }
+      .resources ol, .resources p { margin: 0 0 16px; line-height: 1.65; }
+      .resources a { color: var(--accent); text-underline-offset: 3px; }
+      .resources footer { text-align: center; padding: 24px 0 0; font-size: 13px; }
+      .resources footer a { display: inline-block; margin: 0 10px 10px; }
+      .resources footer p { font-size: 12px; }
+      @media(max-width:560px){.resources{padding:0 6px} .intro h1{font-size:clamp(27px,8vw,36px)}}
+    </style>
     <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0iI2ZiNjEyMCIgYXJpYS1oaWRkZW49InRydWUiPjxnIGlkPSJzcG9rZSI+PHJlY3QgeD0iMTYuNyIgeT0iMC41IiB3aWR0aD0iNi42IiBoZWlnaHQ9IjE1IiByeD0iMi42NSIgdHJhbnNmb3JtPSJyb3RhdGUoMTIgMjAgMjApIi8+PC9nPgo8dXNlIGhyZWY9IiNzcG9rZSIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgMjAgMjApIi8+PHVzZSBocmVmPSIjc3Bva2UiIHRyYW5zZm9ybT0icm90YXRlKDkwIDIwIDIwKSIvPjx1c2UgaHJlZj0iI3Nwb2tlIiB0cmFuc2Zvcm09InJvdGF0ZSgxMzUgMjAgMjApIi8+PHVzZSBocmVmPSIjc3Bva2UiIHRyYW5zZm9ybT0icm90YXRlKDE4MCAyMCAyMCkiLz48dXNlIGhyZWY9IiNzcG9rZSIgdHJhbnNmb3JtPSJyb3RhdGUoMjI1IDIwIDIwKSIvPjx1c2UgaHJlZj0iI3Nwb2tlIiB0cmFuc2Zvcm09InJvdGF0ZSgyNzAgMjAgMjApIi8+PHVzZSBocmVmPSIjc3Bva2UiIHRyYW5zZm9ybT0icm90YXRlKDMxNSAyMCAyMCkiLz48L3N2Zz4K" />
     <style>
       @font-face {
@@ -916,7 +947,7 @@ Keyshift</div>
         <nav aria-label="Tools">
           <span class="offline" title="All processing happens in this page">
             <i></i>
-            Offline mode
+            Local processing
           </span>
           <button class="text" id="guide" aria-label="Guide">
             <svg aria-hidden="true"
@@ -955,8 +986,8 @@ Keyshift</div>
     </header>
     <main>
       <div class="intro">
-        <h1>Authenticator Exporter</h1>
-        <p>Convert your Google Authenticator export into JSON or individual QR codes.</p>
+        <h1>Google Authenticator Exporter</h1>
+        <p>Convert v1 and v2 migration QR codes or URLs to JSON or individual QR codes.</p>
       </div>
       <section class="card" aria-label="Account converter">
         <div id="inputPanel">
@@ -1210,7 +1241,7 @@ Keyshift</div>
 </svg>Back to accounts</button>
           </div>
         </div>
-        <section id="results" hidden>
+        <section id="results" data-nosnippet hidden>
           <div class="row">
             <h2 tabindex="-1" id="outputTitle">Accounts</h2>
             <button id="reset" class="text"><svg aria-hidden="true"
@@ -1271,52 +1302,34 @@ Keyshift</div>
         </section>
         <div id="feedback" hidden role="status"></div>
       </section>
-      <details class="help">
-        <summary><svg aria-hidden="true"
-  class="lucide lucide-circle-help"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <circle cx="12" cy="12" r="10" />
-  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
-  <path d="M12 17h.01" />
-</svg>Where do I find my export QR code? <svg aria-hidden="true"
-  class="lucide lucide-chevron-down"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="m6 9 6 6 6-6" />
-</svg></summary>
-        <ol>
-          <li>Open Google Authenticator and tap the menu.</li>
-          <li>
-            Choose
-            <b>Transfer codes</b>
-            →
-            <b>Export codes</b>
-            . Unlock your device if prompted.
-          </li>
-          <li>
-            Select your accounts and tap
-            <b>Next</b>
-            . Scan each QR code separately, or choose a photo of each code.
-          </li>
-        </ol>
-      </details>
+      <section class="resources" aria-label="Google Authenticator export help">
+        <details>
+          <summary>Where do I find my Google Authenticator export QR code?</summary>
+          <ol>
+            <li>In Google Authenticator, open the menu and select <b>Transfer codes</b> → <b>Export codes</b>.</li>
+            <li>Unlock your device if prompted. Choose your accounts and tap <b>Next</b>.</li>
+            <li>Use Keyshift’s camera on a second device to scan each QR code. If the export has several parts, choose <b>Add more</b> until all parts are present.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>How do I split one transfer QR into individual QR codes?</summary>
+          <p>Import the transfer QR, then select the QR icon beside an account. Scan that code with your new authenticator. To save all the individual PNGs together, choose <b>Export → Download QR codes</b>. Check that each new login works before removing the old account.</p>
+        </details>
+        <details>
+          <summary>Which migration URLs and JSON formats does Keyshift support?</summary>
+          <p>Keyshift reads Google Authenticator v1 and v2 <code>otpauth-migration://</code> links, one per line in <b>Paste URL</b>. It supports TOTP and HOTP. JSON downloads contain an array of accounts with Base32 and Base64 setup keys. Check your destination app’s import format before using JSON.</p>
+        </details>
+        <details>
+          <summary>Can I use Keyshift offline?</summary>
+          <p>Yes. Try the demo with sample accounts first. For real transfers, <a href="https://github.com/hitandthrow/keyshift/releases/latest" rel="noreferrer">download and verify Keyshift.html</a>, disconnect from the internet and open it in your browser. The QR reader and export tools are included.</p>
+          <p>Keyshift processes imports in your browser. QR images, migration URLs and exported files contain private setup keys. Keep them in encrypted storage. Clearing the page does not delete downloads or clear the clipboard.</p>
+        </details>
+        <footer>
+          <a href="https://github.com/hitandthrow/keyshift/releases/latest" rel="noreferrer">Get the offline version</a>
+          <a href="https://github.com/hitandthrow/keyshift" rel="noreferrer">View source on GitHub</a>
+          <p>Keyshift is an independent project and is not affiliated with Google.</p>
+        </footer>
+      </section>
       <noscript>
         This offline tool needs JavaScript. Open the HTML file in a browser that allows scripts.
       </noscript>
