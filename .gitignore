@@ -14,3 +14,4 @@ accounts*.json
 *.jpeg
 *.webp
 !docs/images/*.png
+/site/

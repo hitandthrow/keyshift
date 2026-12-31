@@ -17,3 +17,7 @@ Keep the downloadable app usable from a single local HTML file. Avoid remote ass
 - Check clearing, reloading and camera shutdown. Do not attach real QR screenshots.
 
 Only update the two tracked files in `dist/` when preparing a release. Keep local dependencies out of commits. See [SECURITY.md](SECURITY.md) to report security-sensitive problems privately.
+
+## Publish the hosted demo
+
+After verifying the release in `dist/`, run `node scripts/pages.cjs` from the repository root. Inspect the generated `site/index.html` with sample accounts. Publish only the contents of `site/` (including `.nojekyll`) to the root of the `gh-pages` branch. The script checks the release checksum and the browser script hash. The single-file release stays unchanged.
