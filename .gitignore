@@ -1,5 +1,7 @@
 node_modules/
-dist/
+dist/*
+!dist/Keyshift.html
+!dist/SHA256SUMS.txt
 .DS_Store
 *.log
 .env*

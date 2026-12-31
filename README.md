@@ -3,7 +3,7 @@
   <h1>Keyshift</h1>
   <p><strong>Move your Google Authenticator accounts with one offline HTML file.</strong></p>
   <p>
-    <a href="https://github.com/hitandthrow/keyshift/releases/latest/download/Keyshift.html"><strong>Download Keyshift.html</strong></a> &nbsp; · &nbsp;
+    <a href="https://github.com/hitandthrow/keyshift/raw/refs/tags/v1.0.0/dist/Keyshift.html"><strong>Download Keyshift.html</strong></a> &nbsp; · &nbsp;
     <a href="https://github.com/hitandthrow/keyshift/releases/latest">Release notes &amp; checksum</a> &nbsp; · &nbsp;
     <a href="SECURITY.md">Security</a> &nbsp; · &nbsp;
     <a href="LICENSE">MIT license</a>
@@ -21,7 +21,7 @@ Open the downloaded file in a browser and choose **Try demo** to explore the ful
 
 ## Move your accounts
 
-1. **Open Keyshift.** Download [Keyshift.html](https://github.com/hitandthrow/keyshift/releases/latest/download/Keyshift.html) on a trusted device. You can [verify the download](#verify-the-download) and disconnect from the internet before opening it.
+1. **Open Keyshift.** Download [Keyshift.html](https://github.com/hitandthrow/keyshift/raw/refs/tags/v1.0.0/dist/Keyshift.html) on a trusted device. You can [verify the download](#verify-the-download) and disconnect from the internet before opening it.
 2. **Start an export.** In Google Authenticator, open the menu and choose **Transfer codes → Export codes**. Unlock your device if prompted, select the accounts and tap **Next**.
 3. **Read the codes.** Use **Camera** to scan a code directly from the other screen. You can also drop images into **QR image** or enter one migration link per line in **Paste URL**.
 4. **Check the list.** If the export has several parts, use **Add more** until the missing-code warning disappears. Keyshift skips identical entries. Remove any accounts you want to exclude.
@@ -60,7 +60,7 @@ Your browser, extensions, clipboard history and operating system are outside Key
 
 ## Verify the download
 
-Save `SHA256SUMS.txt` and `Keyshift.html` from the [same release](https://github.com/hitandthrow/keyshift/releases/latest) in one folder. Run the appropriate command there.
+Save [SHA256SUMS.txt](https://github.com/hitandthrow/keyshift/raw/refs/tags/v1.0.0/dist/SHA256SUMS.txt) and [Keyshift.html](https://github.com/hitandthrow/keyshift/raw/refs/tags/v1.0.0/dist/Keyshift.html) from the [same release](https://github.com/hitandthrow/keyshift/releases/latest) in one folder. Run the appropriate command there.
 
 | System | Command |
 | --- | --- |

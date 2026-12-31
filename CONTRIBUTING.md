@@ -16,4 +16,4 @@ Keep the downloadable app usable from a single local HTML file. Avoid remote ass
 - Export demo JSON, a single PNG and the QR ZIP. Verify the contents with sample data.
 - Check clearing, reloading and camera shutdown. Do not attach real QR screenshots.
 
-Keep generated output and local dependencies out of commits. See [SECURITY.md](SECURITY.md) to report security-sensitive problems privately.
+Only update the two tracked files in `dist/` when preparing a release. Keep local dependencies out of commits. See [SECURITY.md](SECURITY.md) to report security-sensitive problems privately.
