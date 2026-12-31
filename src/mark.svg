@@ -1,2 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="#fb6120" aria-hidden="true"><g id="spoke"><rect x="16.7" y="0.5" width="6.6" height="15" rx="2.65" transform="rotate(12 20 20)"/></g>
-<use href="#spoke" transform="rotate(45 20 20)"/><use href="#spoke" transform="rotate(90 20 20)"/><use href="#spoke" transform="rotate(135 20 20)"/><use href="#spoke" transform="rotate(180 20 20)"/><use href="#spoke" transform="rotate(225 20 20)"/><use href="#spoke" transform="rotate(270 20 20)"/><use href="#spoke" transform="rotate(315 20 20)"/></svg>

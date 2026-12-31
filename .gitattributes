@@ -1,4 +1,0 @@
-* text=auto eol=lf
-*.png binary
-dist/Keyshift.html -text linguist-generated=true
-dist/SHA256SUMS.txt text eol=lf
