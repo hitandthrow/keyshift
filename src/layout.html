@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Keyshift · Authenticator Exporter</title>
+    <link rel="icon" href="data:image/svg+xml;base64,__ICON__" />
+    <style>
+      __CSS__
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">__MARK__Keyshift</div>
+        <nav aria-label="Tools">
+          <span class="offline" title="All processing happens in this page">
+            <i></i>
+            Offline mode
+          </span>
+          <button class="text" id="guide" aria-label="Guide">
+            [book-open]
+            <span>Guide</span>
+          </button>
+          <button class="icon" id="theme" aria-label="Switch to dark mode">[moon]</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Authenticator Exporter</h1>
+        <p>Convert your Google Authenticator export into JSON or individual QR codes.</p>
+      </div>
+      <section class="card" aria-label="Account converter">
+        <div id="inputPanel">
+          <div class="tabs" role="group" aria-label="Input method">
+            <button data-panel="upload" aria-pressed="true">
+              [image]
+              <span>QR image</span>
+            </button>
+            <button data-panel="camera" aria-pressed="false">
+              [scan-line]
+              <span>Camera</span>
+            </button>
+            <button data-panel="paste" aria-pressed="false">
+              [link-2]
+              <span>Paste URL</span>
+            </button>
+          </div>
+          <section id="upload" class="zone">
+            <input hidden type="file" accept="image/png,image/jpeg,image/webp" multiple id="files" />
+            __ART__
+            <h2>Drop QR images here</h2>
+            <p class="hint">
+              PNG, JPG or WebP
+              <span>·</span>
+              Up to 15 MB each
+            </p>
+            <button id="browse" class="primary">[upload]Browse files</button>
+          </section>
+          <section id="camera" class="zone" hidden>
+            <div class="stack" id="cameraStart">
+              <div class="largeIcon">[scan-line]</div>
+              <h2>Scan an export QR code</h2>
+              <p class="hint">Use this device’s camera to scan one code at a time.</p>
+              <button class="primary" id="start">[camera]Start camera</button>
+            </div>
+            <div id="live" hidden>
+              <video id="video" muted playsinline autoplay></video>
+              <p class="hint" id="camInfo" role="status"></p>
+              <button class="secondary" id="stop">[square]Stop camera</button>
+            </div>
+          </section>
+          <section id="paste" class="zone" hidden>
+            <label for="urls">Migration URL</label>
+            <p class="hint">Paste one Google Authenticator export URL per line.</p>
+            <textarea
+              id="urls"
+              rows="4"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              translate="no"
+              placeholder="otpauth-migration://offline?data=…"
+              maxlength="500000"
+            ></textarea>
+            <div class="row">
+              <button id="erase" class="text">Clear</button>
+              <button id="convert" class="primary">Convert [arrow-right]</button>
+            </div>
+          </section>
+          <div class="base">
+            <span>[shield-check]Processed locally on your device</span>
+            <button class="text" id="demo">[flask-conical]Try demo</button>
+            <button class="text" id="back" hidden>[arrow-left]Back to accounts</button>
+          </div>
+        </div>
+        <section id="results" hidden>
+          <div class="row">
+            <h2 tabindex="-1" id="outputTitle">Accounts</h2>
+            <button id="reset" class="text">[trash-2]Clear all</button>
+          </div>
+          <p class="hint" id="summary"></p>
+          <p id="batch" class="notice" hidden></p>
+          <div id="items"></div>
+          <div id="resultBtns" class="row">
+            <button id="add" class="secondary">[plus]Add more</button>
+            <button id="export" class="primary">[download]Export</button>
+          </div>
+        </section>
+        <div id="feedback" hidden role="status"></div>
+      </section>
+      <details class="help">
+        <summary>[circle-help]Where do I find my export QR code? [chevron-down]</summary>
+        <ol>
+          <li>Open Google Authenticator and tap the menu.</li>
+          <li>
+            Choose
+            <b>Transfer codes</b>
+            →
+            <b>Export codes</b>
+            . Unlock your device if prompted.
+          </li>
+          <li>
+            Select your accounts and tap
+            <b>Next</b>
+            . Scan each QR code separately, or choose a photo of each code.
+          </li>
+        </ol>
+      </details>
+      <noscript>
+        This offline tool needs JavaScript. Open the HTML file in a browser that allows scripts.
+      </noscript>
+    </main>
+    <dialog id="modal" aria-labelledby="heading">
+      <div class="row">
+        <h2 id="heading"></h2>
+        <button id="close" class="icon" aria-label="Close">[x]</button>
+      </div>
+      <div id="modalBody"></div>
+    </dialog>
+    <template id="instructions">
+      <p>Use a trusted device and only import your own Google Authenticator exports.</p>
+      <ol>
+        <li>
+          <b>Get your export.</b>
+          In Google Authenticator, go to Menu → Transfer codes → Export codes. Select your accounts and
+          tap Next.
+        </li>
+        <li>
+          <b>Import here.</b>
+          Choose a QR image, scan with the camera, or paste a migration URL. If you have several images,
+          select them together or use Add more. Use one code per image.
+        </li>
+        <li>
+          <b>Save your accounts.</b>
+          Export JSON for a compatible password manager, or scan the individual QR codes with your new
+          app. Verify that your new codes work before removing the originals.
+        </li>
+      </ol>
+      <p class="notice">
+        Exported files and the original QR codes contain private keys. Keep them in encrypted storage.
+        Avoid shared clipboards and cloud photo backups.
+      </p>
+      <p>
+        Keyshift runs offline. It keeps accounts in this page until you clear them or leave. Clearing the
+        page won’t remove downloads, photos or clipboard contents.
+      </p>
+      <p class="small">
+        Independent tool. Not affiliated with Google. Camera access depends on browser permissions.
+      </p>
+    </template>
+    <template id="exportOptions">
+      <p id="countMsg"></p>
+      <p class="notice">
+        These files contain unencrypted 2FA keys. Anyone with a copy can generate codes for your
+        accounts. Save them to a private, encrypted location.
+      </p>
+      <button id="json" class="option">
+        [file-json]
+        <span>
+          <b>Download JSON</b>
+          <small>Account details and setup keys</small>
+        </span>
+        [download]
+      </button>
+      <button id="zip" class="option">
+        [file-archive]
+        <span>
+          <b>Download QR codes</b>
+          <small>One PNG per account in a ZIP file</small>
+        </span>
+        [download]
+      </button>
+      <p id="exportInfo" role="status"></p>
+    </template>
+    <template id="item">
+      <article>
+        <div class="row">
+          <div class="identity">
+            <div class="initial"></div>
+            <div class="names">
+              <b dir="auto"></b>
+              <small dir="auto"></small>
+            </div>
+          </div>
+          <button class="icon qr" title="Show QR code" aria-label="Show QR code">[qr-code]</button>
+          <button
+            class="icon more"
+            title="View account details"
+            aria-label="View account details"
+            aria-expanded="false"
+          >
+            [chevron-down]
+          </button>
+        </div>
+        <div class="info" hidden>
+          <b class="meta"></b>
+          <div class="row">
+            <code></code>
+            <button class="icon show" aria-label="Reveal key" title="Reveal key">[eye]</button>
+            <button class="icon copy" title="Copy setup key" aria-label="Copy setup key">[copy]</button>
+          </div>
+          <button class="text remove">[trash-2]Remove account</button>
+        </div>
+      </article>
+    </template>
+    <template id="qrPanel">
+      <p id="qrName" dir="auto"></p>
+      <div class="canvasWrap"></div>
+      <p class="small">
+        Scan with your new authenticator. This QR contains your private setup key. Keep it private.
+      </p>
+      <button class="primary" id="savePng">[download]Save PNG</button>
+    </template>
+    <template id="discard">
+      <p>
+        This clears the imported accounts from this page. Saved files and clipboard contents will stay on
+        your device.
+      </p>
+      <div class="row">
+        <button class="secondary" id="cancel">Cancel</button>
+        <button class="primary" id="confirm">Clear all</button>
+      </div>
+    </template>
+    <template id="icons">[eye-off][sun][eye][moon][check][copy]</template>
+    <script>__JS__</script>
+  </body>
+</html>
