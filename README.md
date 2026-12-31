@@ -2,7 +2,9 @@
   <img src="src/mark.svg" width="56" height="56" alt="">
   <h1>Keyshift</h1>
   <p><strong>Move your Google Authenticator accounts with one offline HTML file.</strong></p>
+  <p>Supports both <strong>v1 and v2</strong> Google Authenticator migration exports.</p>
   <p>
+    <a href="https://hitandthrow.github.io/keyshift/"><strong>Live Demo</strong></a> &nbsp; · &nbsp;
     <a href="https://github.com/hitandthrow/keyshift/raw/refs/tags/v1.0.0/dist/Keyshift.html"><strong>Download Keyshift.html</strong></a> &nbsp; · &nbsp;
     <a href="https://github.com/hitandthrow/keyshift/releases/latest">Release notes &amp; checksum</a> &nbsp; · &nbsp;
     <a href="SECURITY.md">Security</a> &nbsp; · &nbsp;
@@ -12,7 +14,9 @@
 
 Keyshift turns a Google Authenticator transfer QR into a separate QR code for each account. You can scan those codes with another authenticator, download them together as a ZIP, or save the account details as JSON.
 
-Open the downloaded file in a browser and choose **Try demo** to explore the full workflow with sample accounts. The file includes its QR reader, icons, fonts and export tools. It runs without a server, installation or internet connection.
+Open the [live demo](https://hitandthrow.github.io/keyshift/) and select **Try demo** to explore the workflow with sample accounts.
+
+**For real accounts**, download and [verify the HTML file](#verify-the-download), then open it offline on a trusted device. The QR reader, icons, fonts and export tools are bundled in the file.
 
 ![Keyshift on desktop with QR image, camera and migration URL inputs](docs/images/desktop.png)
 
